@@ -9,6 +9,8 @@ spec:
     repoURL: "https://kubernetes.github.io/ingress-nginx"
     chart: ingress-nginx
     targetRevision: "*"  # this always pick the latest chart version, if required specify a stable version
+    # or use this commented line to select a specific version
+    # > helm search repo ingress-nginx --versions | head -5
     helm:
       releaseName: nginx-ingress
       values: |
@@ -23,3 +25,5 @@ spec:
     automated:
       prune: true
       selfHeal: true
+  syncOptions:
+    - CreateNamespace=true   # ✅ makes ArgoCD auto-create namespace
