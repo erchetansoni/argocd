@@ -9,6 +9,8 @@ spec:
     repoURL: 'https://github.com/chetansoni-it/argocd'
     targetRevision: HEAD
     path: apps
+    directory:
+      recurse: true   # 👈 This is important to scan subfolders
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: argocd

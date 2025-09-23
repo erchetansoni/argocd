@@ -53,6 +53,7 @@ echo "   Namespace      : $NAMESPACE"
 echo "   Helm Repo Name : $HELM_REPO_NAME"
 echo "   Chart Name     : $CHART_NAME"
 echo "   Version        : $ARGOCD_VERSION"
+echo " Check for Compatible here: https://github.com/argoproj/argo-helm/releases"
 
 # Check if Helm is installed
 if ! command -v helm &> /dev/null; then
