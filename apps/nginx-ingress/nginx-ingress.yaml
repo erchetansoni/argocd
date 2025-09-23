@@ -10,8 +10,12 @@ spec:
     chart: ingress-nginx
     targetRevision: 5.7.0  # pick a stable version
     helm:
-      valueFiles:
-        - values.yaml  # optional
+      releaseName: nginx-ingress
+      values: |
+        controller:
+          replicaCount: 1
+          service:
+            type: LoadBalancer
   destination:
     server: "https://kubernetes.default.svc"
     namespace: ingress-nginx
