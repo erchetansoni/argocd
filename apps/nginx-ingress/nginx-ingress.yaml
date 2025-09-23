@@ -25,5 +25,5 @@ spec:
     automated:
       prune: true
       selfHeal: true
-  syncOptions:
-    - CreateNamespace=true   # ✅ makes ArgoCD auto-create namespace
+    syncOptions:
+      - CreateNamespace=true   # ✅ makes ArgoCD auto-create namespace
