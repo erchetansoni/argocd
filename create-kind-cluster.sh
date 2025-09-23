@@ -41,8 +41,48 @@ kubectl config current-context
 
 ########## 🎯 Install ArgoCD ###########################
 echo "🎯 Installing ArgoCD..."
-kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+# Variables
+NAMESPACE="argocd"
+HELM_REPO_NAME="argo"
+HELM_REPO_URL="https://argoproj.github.io/argo-helm"
+CHART_NAME="argo/argo-cd"
+ARGOCD_VERSION="8.5.6"   # <-- Update this if you want a different version
+
+echo "🚀 Installing Argo CD via Helm..."
+echo "   Namespace      : $NAMESPACE"
+echo "   Helm Repo Name : $HELM_REPO_NAME"
+echo "   Chart Name     : $CHART_NAME"
+echo "   Version        : $ARGOCD_VERSION"
+
+# Check if Helm is installed
+if ! command -v helm &> /dev/null; then
+    echo "❌ Helm is not installed. Please install Helm first."
+    exit 1
+fi
+
+# Create namespace if not exists
+if ! kubectl get namespace "$NAMESPACE" &> /dev/null; then
+    echo "📦 Creating namespace: $NAMESPACE"
+    kubectl create namespace "$NAMESPACE"
+else
+    echo "✅ Namespace $NAMESPACE already exists."
+fi
+
+# Add/Update Helm repo
+if ! helm repo list | grep -q "$HELM_REPO_NAME"; then
+    echo "📡 Adding Helm repo: $HELM_REPO_NAME"
+    helm repo add "$HELM_REPO_NAME" "$HELM_REPO_URL"
+else
+    echo "🔄 Updating Helm repo: $HELM_REPO_NAME"
+    helm repo update "$HELM_REPO_NAME"
+fi
+
+# Install/Upgrade ArgoCD
+echo "⚙️  Installing/Upgrading Argo CD..."
+helm upgrade --install argocd "$CHART_NAME" \
+    --namespace "$NAMESPACE" \
+    --version "$ARGOCD_VERSION" \
+    --create-namespace
 
 echo "⏳ Waiting for ArgoCD pods to be ready..."
 

@@ -44,6 +44,7 @@ if [[ -z "$ARGOCD_ADMIN_PASSWORD" ]]; then
   exit 1
 fi
 echo "✅ Retrieved Argo CD admin password"
+echo "   Password: $ARGOCD_ADMIN_PASSWORD"
 
 # ------------------------------------------------
 # Step 2: Start port-forward in background
