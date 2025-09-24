@@ -91,7 +91,8 @@ echo "⏳ Waiting for ArgoCD pods to be ready..."
 kubectl wait --namespace argocd \
   --for=condition=Ready pods \
   --all \
-  --timeout=3000s
+  --timeout=300s \
+  -l app.kubernetes.io/name=argocd-server
 
 if [ $? -eq 0 ]; then
   echo "✅ ArgoCD pods are ready!"
