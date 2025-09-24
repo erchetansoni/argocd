@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: "https://charts.jetstack.io"
+    repoURL: "oci://quay.io/jetstack/charts/cert-manager"
     chart: cert-manager
     targetRevision: "*"   # or like "v1.18.2" check stable version here: https://github.com/cert-manager/cert-manager/releases
     helm:
