@@ -8,10 +8,7 @@ spec:
   source:
     repoURL: "https://github.com/cert-manager/cert-manager.git"
     targetRevision: "v1.18.2"
-    path: "deploy/charts/cert-manager"
-    helm:
-      values: |
-        installCRDs: true
+    path: "deploy/manifests"
   # source:
   #   repoURL: "oci://quay.io/jetstack/charts"   # Check latest repo URL here: https://cert-manager.io/docs/installation/helm/
   #   chart: cert-manager
