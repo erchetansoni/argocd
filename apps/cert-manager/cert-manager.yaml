@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: "oci://quay.io/jetstack/charts"   # Check latest repo URL here: https://cert-manager.io/docs/installation/helm/
     chart: cert-manager
-    targetRevision: "*"   # or like "v1.18.2" check stable version here: https://github.com/cert-manager/cert-manager/releases
+    targetRevision: "v1.18.2"   # or like "v1.18.2" check stable version here: https://github.com/cert-manager/cert-manager/releases
     helm:
       releaseName: cert-manager
       parameters:
