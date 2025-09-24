@@ -1,0 +1,2 @@
+# Ignore External Secrets Operator
+apps/external-secrets/**
