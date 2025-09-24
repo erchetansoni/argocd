@@ -6,14 +6,21 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: "oci://quay.io/jetstack/charts"   # Check latest repo URL here: https://cert-manager.io/docs/installation/helm/
-    chart: cert-manager
-    targetRevision: "v1.18.2"   # or like "v1.18.2" check stable version here: https://github.com/cert-manager/cert-manager/releases
+    repoURL: "https://github.com/cert-manager/cert-manager.git"
+    targetRevision: "v1.18.2"
+    path: "deploy/charts/cert-manager"
     helm:
-      releaseName: cert-manager
-      parameters:
-        - name: crds.enabled
-          value: "true"
+      values: |
+        installCRDs: true
+  # source:
+  #   repoURL: "oci://quay.io/jetstack/charts"   # Check latest repo URL here: https://cert-manager.io/docs/installation/helm/
+  #   chart: cert-manager
+  #   targetRevision: "v1.18.2"   # or like "v1.18.2" check stable version here: https://github.com/cert-manager/cert-manager/releases
+  #   helm:
+  #     releaseName: cert-manager
+  #     parameters:
+  #       - name: crds.enabled
+  #         value: "true"
   destination:
     server: "https://kubernetes.default.svc"
     namespace: cert-manager
