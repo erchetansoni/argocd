@@ -3,19 +3,19 @@ kind: Application
 metadata:
   name: nginx-ingress
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   project: default
   source:
     repoURL: "https://kubernetes.github.io/ingress-nginx"
     chart: ingress-nginx
-    targetRevision: "*"  # this always pick the latest chart version, if required specify a stable version
+    targetRevision: "*"  # use "4.13.2" or this "*" always pick the latest chart version, if required specify a stable version
     # or use this commented line to select a specific version
     # > helm search repo ingress-nginx --versions | head -5
     helm:
-      releaseName: nginx-ingress
       values: |
         controller:
-          replicaCount: 1
           service:
             type: LoadBalancer
   destination:

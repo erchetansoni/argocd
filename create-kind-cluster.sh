@@ -39,67 +39,67 @@ kubectl config current-context
 # # Save the current kind kubeconfig to a dedicated file
 # kind get kubeconfig --name kind-local-cluster > ./kind-kubeconfig.yaml
 
-########## 🎯 Install ArgoCD ###########################
-echo "🎯 Installing ArgoCD..."
-# Variables
-NAMESPACE="argocd"
-HELM_REPO_NAME="argo"
-HELM_REPO_URL="https://argoproj.github.io/argo-helm"
-CHART_NAME="argo/argo-cd"
-ARGOCD_VERSION="8.5.6"   # <-- Update this if you want a different version
+# ########## 🎯 Install ArgoCD ###########################
+# echo "🎯 Installing ArgoCD..."
+# # Variables
+# NAMESPACE="argocd"
+# HELM_REPO_NAME="argo"
+# HELM_REPO_URL="https://argoproj.github.io/argo-helm"
+# CHART_NAME="argo/argo-cd"
+# ARGOCD_VERSION="8.5.6"   # <-- Update this if you want a different version
 
-echo "🚀 Installing Argo CD via Helm..."
-echo "   Namespace      : $NAMESPACE"
-echo "   Helm Repo Name : $HELM_REPO_NAME"
-echo "   Chart Name     : $CHART_NAME"
-echo "   Version        : $ARGOCD_VERSION"
-echo " Check for Compatible here: https://github.com/argoproj/argo-helm/releases"
+# echo "🚀 Installing Argo CD via Helm..."
+# echo "   Namespace      : $NAMESPACE"
+# echo "   Helm Repo Name : $HELM_REPO_NAME"
+# echo "   Chart Name     : $CHART_NAME"
+# echo "   Version        : $ARGOCD_VERSION"
+# echo " Check for Compatible here: https://github.com/argoproj/argo-helm/releases"
 
-# Check if Helm is installed
-if ! command -v helm &> /dev/null; then
-    echo "❌ Helm is not installed. Please install Helm first."
-    exit 1
-fi
+# # Check if Helm is installed
+# if ! command -v helm &> /dev/null; then
+#     echo "❌ Helm is not installed. Please install Helm first."
+#     exit 1
+# fi
 
-# Create namespace if not exists
-if ! kubectl get namespace "$NAMESPACE" &> /dev/null; then
-    echo "📦 Creating namespace: $NAMESPACE"
-    kubectl create namespace "$NAMESPACE"
-else
-    echo "✅ Namespace $NAMESPACE already exists."
-fi
+# # Create namespace if not exists
+# if ! kubectl get namespace "$NAMESPACE" &> /dev/null; then
+#     echo "📦 Creating namespace: $NAMESPACE"
+#     kubectl create namespace "$NAMESPACE"
+# else
+#     echo "✅ Namespace $NAMESPACE already exists."
+# fi
 
-# Add/Update Helm repo
-if ! helm repo list | grep -q "$HELM_REPO_NAME"; then
-    echo "📡 Adding Helm repo: $HELM_REPO_NAME"
-    helm repo add "$HELM_REPO_NAME" "$HELM_REPO_URL"
-else
-    echo "🔄 Updating Helm repo: $HELM_REPO_NAME"
-    helm repo update "$HELM_REPO_NAME"
-fi
+# # Add/Update Helm repo
+# if ! helm repo list | grep -q "$HELM_REPO_NAME"; then
+#     echo "📡 Adding Helm repo: $HELM_REPO_NAME"
+#     helm repo add "$HELM_REPO_NAME" "$HELM_REPO_URL"
+# else
+#     echo "🔄 Updating Helm repo: $HELM_REPO_NAME"
+#     helm repo update "$HELM_REPO_NAME"
+# fi
 
-# Install/Upgrade ArgoCD
-echo "⚙️  Installing/Upgrading Argo CD..."
-helm upgrade --install argocd "$CHART_NAME" \
-    --namespace "$NAMESPACE" \
-    --version "$ARGOCD_VERSION" \
-    --create-namespace
+# # Install/Upgrade ArgoCD
+# echo "⚙️  Installing/Upgrading Argo CD..."
+# helm upgrade --install argocd "$CHART_NAME" \
+#     --namespace "$NAMESPACE" \
+#     --version "$ARGOCD_VERSION" \
+#     --create-namespace
 
-echo "⏳ Waiting for ArgoCD pods to be ready..."
+# echo "⏳ Waiting for ArgoCD pods to be ready..."
 
-# Wait for all pods in the argocd namespace to be Ready
-kubectl wait --namespace argocd \
-  --for=condition=Ready pods \
-  --all \
-  --timeout=300s \
-  -l app.kubernetes.io/name=argocd-server
+# # Wait for all pods in the argocd namespace to be Ready
+# kubectl wait --namespace argocd \
+#   --for=condition=Ready pods \
+#   --all \
+#   --timeout=300s \
+#   -l app.kubernetes.io/name=argocd-server
 
-if [ $? -eq 0 ]; then
-  echo "✅ ArgoCD pods are ready!"
-else
-  echo "❌ Timeout waiting for ArgoCD pods."
-  exit 1
-fi
+# if [ $? -eq 0 ]; then
+#   echo "✅ ArgoCD pods are ready!"
+# else
+#   echo "❌ Timeout waiting for ArgoCD pods."
+#   exit 1
+# fi
 
 
 # ########## 🌐 Install NGINX Ingress Controller ###########################
