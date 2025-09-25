@@ -9,7 +9,7 @@ echo "⏳ Waiting for NGINX Ingress Controller pods to be ready..."
 kubectl wait --namespace ingress-nginx \
   --for=condition=Ready pods \
   --all \
-  --timeout=300s
+  --timeout=1800s
 
 if [ $? -eq 0 ]; then
   echo "✅ NGINX Ingress Controller pods are ready!"
@@ -26,7 +26,7 @@ kubectl apply -f ./do-not-install/external-secrets/1_eso-crd.yaml
 echo "⏳ Waiting for All External Secrets CRDs to be established..."
 kubectl wait --for=condition=Established \
     crd --all \
-    --timeout=120s
+    --timeout=1200s
 
 if [ $? -eq 0 ]; then
   echo "✅ All External Secrets CRDs are established!"
@@ -41,7 +41,7 @@ echo "⏳ Waiting for External Secrets Operator pods to be ready..."
 kubectl wait --namespace external-secrets \
   --for=condition=Ready pods \
   --all \
-  --timeout=300s
+  --timeout=3000s
 
 if [ $? -eq 0 ]; then
   echo "✅ External Secrets Operator pods are ready!"
@@ -58,7 +58,7 @@ kubectl apply -f ./apps/cert-manager/cert-manager.yaml
 echo "⏳ Waiting for All Cert-Manager CRDs to be established..."
 kubectl wait --for=condition=Established \
     crd --all \
-    --timeout=120s
+    --timeout=1200s
 
 if [ $? -eq 0 ]; then
   echo "✅ All Cert-Manager CRDs are established!"
@@ -67,13 +67,12 @@ else
   exit 1
 fi
 
-# 3.2 Install Cert-Manager Deployment
-kubectl apply -f ./do-not-install/cert-manager/2_cert-manager-app.yaml
+# 3.2 Check Cert-Manager Deployment
 echo "⏳ Waiting for Cert-Manager pods to be ready..."
 kubectl wait --namespace cert-manager \
   --for=condition=Ready pods \
   --all \
-  --timeout=300s
+  --timeout=3000s
 
 if [ $? -eq 0 ]; then
   echo "✅ Cert-Manager pods are ready!"
