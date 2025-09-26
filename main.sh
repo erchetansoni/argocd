@@ -38,7 +38,7 @@ fi
 
 # 5. Apply Root App of Apps manifest
 echo "🚀 Applying Root App of Apps manifest..."
-kubectl apply -f ./root-app.yaml
+# kubectl apply -f ./root-app.yaml
 
 if [ $? -ne 0 ]; then
   echo "❌ Failed to apply Root App of Apps manifest. Exiting."
